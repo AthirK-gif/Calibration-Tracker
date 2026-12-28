@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Excel Data</title>
+<style>
+  body { font-family: sans-serif; padding: 16px; overflow-x: auto; }
+  table { border-collapse: collapse; }
+  td { border: 1px solid #ccc; padding: 6px 10px; }
+</style>
+<div id="out">Loading...</div>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js"></script>
+<script>
+  fetch("data.xlsx").then(r => r.arrayBuffer()).then(buf => {
+    const wb = XLSX.read(buf);
+    document.getElementById("out").innerHTML =
+      XLSX.utils.sheet_to_html(wb.Sheets[wb.SheetNames[0]]);
+  });
+</script>
